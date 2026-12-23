@@ -1,7 +1,17 @@
 # The Other Side — Godot reconstruction
 
-A clean-room Godot 4 reconstruction based on recoverable metadata from the supplied Unity build. The complete importable project ZIP is supplied separately in the ChatGPT response.
+This repository contains a Godot 4 clean-room reconstruction based on recoverable metadata from the supplied Unity Windows build.
 
-The archive contained a Unity 2020.3.32f1 Windows player and compiled `Assembly-CSharp.dll`, not the original Unity editor project or original C# source. This repository will contain the Godot reconstruction and recovery notes; it is not an exact recovery of the original author's source or assets.
+## Prepare the project
 
-Open `project.godot` with Godot 4.3+.
+The source script is stored as `scripts/main.gd.gz` to keep the Git repository compact. On Windows, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\restore_source.ps1
+```
+
+Then import `project.godot` in Godot 4.3+ and press F5.
+
+Controls: WASD move, mouse look, E interact, Q drop, Shift run, Space jump, Esc release/recapture mouse.
+
+The Unity archive was built with Unity 2020.3.32f1 and contained `Assembly-CSharp.dll` plus serialized Unity data, not the original Unity editor project or developer source. This is a new Godot implementation of the recovered maintenance/drilling structure; it is not the original C# source or original art/audio.

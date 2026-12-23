@@ -1,0 +1,7 @@
+Recovered from Assembly-CSharp.dll and Unity scene data (identifiers only; not source code):
+
+Types: PlayerMovement, MouseLook, inventoryManager, batteryCharger, computerHost, computerloop, drillMaintenance, introMonologue, outsideHost, blinkingText, flashlight, flickerlight, footstep, monologueshaker, vice, linearHost, menuHost.
+
+Methods/coroutines: StartGame, GoToMainScene, Diagnostics, DrillingStart, DrillingStop, LayerOneFinished, LayerTwoConfirmation, LayerTwoBegin, SecurityAlert, LayerTwoFinished, DrillKeyFixer, InsertDrillkey, RemoveDrillKey, LatchConfig, Screwing1, Screwing2, StartCountDown, StopCountDown, TimeIsUp, BreakOilLevel, BreakCoolantLevel, BreakDrillBit, ResetDrillBit, InsertRemoveBattery, CheckIfBatteryInside, CheckIfDrillInVice, CheckIfDrillInCasing, DropObject, InsertObject, ShowHint.
+
+Objects: player, computer, monitor, battery, charger, coolant bottle, oil bottle, drill bit, drill key, screwdriver, toolbox, casing, vice, latch, screws, powerbutton, crosshair, calibration points, security arrival.
