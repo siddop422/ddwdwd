@@ -1,17 +1,43 @@
-# The Other Side — Godot reconstruction
+# The Other Side — Godot 4 reconstruction
 
-This repository contains a Godot 4 clean-room reconstruction based on recoverable metadata from the supplied Unity Windows build.
+A clean-room Godot implementation based on recoverable metadata from the supplied Unity player. This is not the original developer's C# source or original Unity art/audio.
 
-## Prepare the project
+## First-time setup from this Git checkout
 
-The source script is stored as `scripts/main.gd.gz` to keep the Git repository compact. On Windows, run:
+1. Open PowerShell in the repository folder.
+2. Restore the raw GDScript and utility sources from the source pack:
+   `powershell -ExecutionPolicy Bypass -File .\scripts\restore_source.ps1`
+3. Generate the procedural replacement textures and WAV effects:
+   `python tools\generate_replacement_assets.py`
+4. Run the offline sanity checker:
+   `python tools\validate_project.py`
+5. Import `project.godot` in Godot 4.3+ and press F5.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\restore_source.ps1
-```
+The downloadable project ZIP supplied in ChatGPT already includes the raw `main.gd`, texture maps and OGG sounds; these restore/generate steps are for a fresh Git checkout.
 
-Then import `project.godot` in Godot 4.3+ and press F5.
+## Controls
 
-Controls: WASD move, mouse look, E interact, Q drop, Shift run, Space jump, Esc release/recapture mouse.
+- WASD move; mouse look
+- E interact / pick up / use
+- Q drop held item
+- Shift run; Space jump
+- Esc release or recapture mouse
+- Click **ENTER WORKSHOP** or press Enter once from the title screen
 
-The Unity archive was built with Unity 2020.3.32f1 and contained `Assembly-CSharp.dll` plus serialized Unity data, not the original Unity editor project or developer source. This is a new Godot implementation of the recovered maintenance/drilling structure; it is not the original C# source or original art/audio.
+## Included improvements
+
+- Direct title-to-gameplay start (no second briefing screen blocking movement)
+- Redundant WASD paths via runtime InputMap actions and physical/logical key polling
+- Player capsule/floor snap adjustments
+- More industrial interior dressing: ceiling ribs, coolant pipe, cable conduit, ventilation, parts cabinet, tool board, floor drain, extinguisher, pressure valve, work lights, gauges, warning surfaces and signage
+- Replacement PBR textures and replacement sound effects
+- UnityPy extractor for source Unity Texture2D/Sprite, AudioClip and Mesh data
+- Offline project/path validator and standard-library asset generator
+
+## Recovering actual source-game assets
+
+Install the extractor dependency and run:
+`python -m pip install -r tools/requirements-extractor.txt`
+`python tools/extract_unity_assets.py "The Other Side.zip"`
+
+Only files actually exported by that tool should be described as original. Until UnityPy extraction has been run and assets matched to scene objects, the included textures and sounds remain replacement assets.
