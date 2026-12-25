@@ -7,7 +7,6 @@ scripts/restore_source.ps1. This check validates that source before launch.
 from __future__ import annotations
 
 import base64
-import configparser
 import io
 import pathlib
 import re
@@ -37,7 +36,7 @@ if project_file.is_file():
 
 if pack_file.is_file():
     try:
-        encoded = re.sub(r"\\s+", "", pack_file.read_text(encoding="ascii"))
+        encoded = re.sub(r"\s+", "", pack_file.read_text(encoding="ascii"))
         archive_bytes = base64.b64decode(encoded, validate=True)
         with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
             names = set(archive.namelist())
