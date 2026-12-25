@@ -7,10 +7,10 @@ A clean-room Godot implementation based on recoverable metadata from the supplie
 1. Open PowerShell in the repository folder.
 2. Restore the raw GDScript and utility sources from the source pack:
    `powershell -ExecutionPolicy Bypass -File .\scripts\restore_source.ps1`
-3. Generate the procedural replacement textures and WAV effects:
-   `python tools\generate_replacement_assets.py`
-4. Run the offline sanity checker:
+3. Run the offline source and movement preflight:
    `python tools\validate_project.py`
+4. Generate the procedural replacement textures and WAV effects:
+   `python tools\generate_replacement_assets.py`
 5. Import `project.godot` in Godot 4.3+ and press F5.
 
 The downloadable project ZIP supplied in ChatGPT already includes the raw `main.gd`, texture maps and OGG sounds; these restore/generate steps are for a fresh Git checkout.
