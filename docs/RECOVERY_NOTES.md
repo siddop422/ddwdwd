@@ -17,3 +17,10 @@ The uploaded archive is a Unity 2020.3.32f1 Windows player with compiled `Assemb
 ## Validation
 
 The offline project/path and asset sanity checker passed in the packaging environment. A Godot executable was not available here, so engine-side script parsing and in-game movement tests have not been run.
+
+
+## 2026-12-26 movement fallback update
+
+- Added physical arrow-key bindings to the four existing movement InputMap actions, keeping WASD unchanged. This provides a second keyboard control path if the user's WASD keys/layout are unavailable.
+- This is a project input-map change; no claim is made that first-person movement was tested in the Godot runtime. Godot is not installed in the current execution environment.
+- Original Unity asset extraction remains blocked in this run: the original player archive is not present in the current mounted files, and UnityPy is not installed. No extraction report or previews were generated; the existing procedural materials and replacement audio remain clearly labelled as replacements.
