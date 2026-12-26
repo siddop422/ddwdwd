@@ -19,10 +19,10 @@ renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.012, 0.016, 0.02, 1)
 
 [input]
-move_forward={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":87)]}
-move_back={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":83)]}
-move_left={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":65)]}
-move_right={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":68)]}
+move_forward={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":87),Object(InputEventKey,"physical_keycode":4194320)]}
+move_back={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":83),Object(InputEventKey,"physical_keycode":4194322)]}
+move_left={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":65),Object(InputEventKey,"physical_keycode":4194319)]}
+move_right={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":68),Object(InputEventKey,"physical_keycode":4194321)]}
 jump={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":32)]}
 interact={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":69)]}
 drop_item={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":81)]}
