@@ -17,7 +17,7 @@ The downloadable project ZIP supplied in ChatGPT already includes the raw `main.
 
 ## Controls
 
-- WASD move; mouse look
+- WASD or Arrow Keys move; mouse look
 - E interact / pick up / use
 - Q drop held item
 - Shift run; Space jump
@@ -26,6 +26,7 @@ The downloadable project ZIP supplied in ChatGPT already includes the raw `main.
 
 ## Included improvements
 
+- Arrow-key movement bindings added as an alternate control path alongside WASD
 - Direct title-to-gameplay start (no second briefing screen blocking movement)
 - Redundant WASD paths via runtime InputMap actions and physical/logical key polling
 - Player capsule/floor snap adjustments
