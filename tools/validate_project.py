@@ -30,7 +30,20 @@ if project_file.is_file():
     project = project_file.read_text(encoding="utf-8")
     require('run/main_scene="res://scenes/main.tscn"' in project,
             "project points to scenes/main.tscn")
-    for action in ("move_forward", "move_back", "move_left", "move_right", "interact", "drop_item"):
+    movement_keys = {
+        "move_forward": ("87", "4194320"),
+        "move_back": ("83", "4194322"),
+        "move_left": ("65", "4194319"),
+        "move_right": ("68", "4194321"),
+    }
+    for action, keycodes in movement_keys.items():
+        match = re.search(r"^" + re.escape(action) + r"=(.*)$", project, re.M)
+        require(match is not None, f"InputMap action {action} is configured")
+        if match:
+            for keycode in keycodes:
+                require(f'"physical_keycode":{keycode}' in match.group(1),
+                        f"{action} includes physical keycode {keycode}")
+    for action in ("interact", "drop_item"):
         require(re.search(r"^" + re.escape(action) + r"=", project, re.M) is not None,
                 f"InputMap action {action} is configured")
 
