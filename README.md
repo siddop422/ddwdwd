@@ -42,3 +42,13 @@ Install the extractor dependency and run:
 `python tools/extract_unity_assets.py "The Other Side.zip"`
 
 Only files actually exported by that tool should be described as original. Until UnityPy extraction has been run and assets matched to scene objects, the included textures and sounds remain replacement assets.
+
+
+## Unity extraction launcher reliability
+
+The PowerShell wrapper now declares its `param()` block before executable statements (required by PowerShell), resolves the supplied Unity source before attempting package installation, checks that the extractor and requirements files exist, and propagates pip/Python exit codes.
+
+Run the launcher regression checks with:
+`python -m unittest tools/test_extractor_launcher.py`
+
+These are static launcher checks; they do not replace a real PowerShell execution or a Unity asset extraction run.
