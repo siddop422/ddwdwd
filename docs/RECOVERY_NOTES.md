@@ -33,3 +33,13 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 - Added four Python static regression tests for parameter ordering, early path resolution, required-file checks, and exit-code propagation.
 - Tests run in this environment: `python -m unittest tools/test_extractor_launcher.py` — 4 passed.
 - PowerShell itself and Godot were not available in this environment, and the original Unity player archive was not present in the mounted workspace. No actual PowerShell execution, Godot runtime test, Unity extraction report, or authentic asset export is claimed.
+
+
+## 2026-12-28 automated preflight workflow
+
+- Added `.github/workflows/project-preflight.yml`. GitHub Actions now runs the existing offline project/source/movement validator and discovers/runs all `tools/test_*.py` unit tests on pushes to `main`, pull requests, and manual dispatch.
+- Updated README setup notes to describe the workflow.
+- Repository writes confirmed on `main`: workflow commit `7ed208cc049bf70b31725d96c3804467cd192197`; README commit `afd1c29e23ee6c2c53f7c658cf9893e4de2af106`.
+- The workflow has not yet reported a run for the README commit at the time of this note. No passing CI result is claimed. This change creates repeatable hosted checks; it does not prove in-engine movement.
+- The original Unity player archive is not present in the repository tree or current run workspace. The embedded source pack contains the extractor and replacement asset generator, but no actual Unity build archive was supplied here. No authentic Unity models, textures, or audio were extracted in this run.
+- Godot headless validation was not run in this environment; no Godot executable was available to invoke.
