@@ -34,6 +34,7 @@ The downloadable project ZIP supplied in ChatGPT already includes the raw `main.
 - Replacement PBR textures and replacement sound effects
 - UnityPy extractor for source Unity Texture2D/Sprite, AudioClip and Mesh data
 - Offline project/path validator and standard-library asset generator
+- GitHub Actions preflight on pushes to `main`, pull requests and manual runs; checks the embedded source/movement configuration and runs the Python launcher regression suite
 
 ## Recovering actual source-game assets
 
@@ -42,7 +43,6 @@ Install the extractor dependency and run:
 `python tools/extract_unity_assets.py "The Other Side.zip"`
 
 Only files actually exported by that tool should be described as original. Until UnityPy extraction has been run and assets matched to scene objects, the included textures and sounds remain replacement assets.
-
 
 ## Unity extraction launcher reliability
 
