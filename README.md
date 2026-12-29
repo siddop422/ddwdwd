@@ -6,11 +6,11 @@ A clean-room Godot implementation based on recoverable metadata from the supplie
 
 1. Open PowerShell in the repository folder.
 2. Restore the raw GDScript and utility sources from the source pack:
-   `powershell -ExecutionPolicy Bypass -File .\scripts\restore_source.ps1`
+   `powershell -ExecutionPolicy Bypass -File .\\scripts\\restore_source.ps1`
 3. Run the offline source and movement preflight:
-   `python tools\validate_project.py`
+   `python tools\\validate_project.py`
 4. Generate the procedural replacement textures and WAV effects:
-   `python tools\generate_replacement_assets.py`
+   `python tools\\generate_replacement_assets.py`
 5. Import `project.godot` in Godot 4.3+ and press F5.
 
 The downloadable project ZIP supplied in ChatGPT already includes the raw `main.gd`, texture maps and OGG sounds; these restore/generate steps are for a fresh Git checkout.
@@ -34,7 +34,7 @@ The downloadable project ZIP supplied in ChatGPT already includes the raw `main.
 - Replacement PBR textures and replacement sound effects
 - UnityPy extractor for source Unity Texture2D/Sprite, AudioClip and Mesh data
 - Offline project/path validator and standard-library asset generator
-- GitHub Actions preflight on pushes to `main`, pull requests and manual runs; checks the embedded source/movement configuration and runs the Python launcher regression suite
+- GitHub Actions preflight on pushes to `main`, pull requests and manual runs; the Python regression tests run even when project preflight fails, so independent failures remain visible
 
 ## Recovering actual source-game assets
 
@@ -46,9 +46,13 @@ Only files actually exported by that tool should be described as original. Until
 
 ## Unity extraction launcher reliability
 
-The PowerShell wrapper now declares its `param()` block before executable statements (required by PowerShell), resolves the supplied Unity source before attempting package installation, checks that the extractor and requirements files exist, and propagates pip/Python exit codes.
+The PowerShell wrapper declares its `param()` block before executable statements (required by PowerShell), resolves the supplied Unity source before attempting package installation, checks that the extractor and requirements files exist, and propagates pip/Python exit codes.
 
 Run the launcher regression checks with:
 `python -m unittest tools/test_extractor_launcher.py`
 
 These are static launcher checks; they do not replace a real PowerShell execution or a Unity asset extraction run.
+
+## Current checkout recovery warning (2026-12-29)
+
+The latest GitHub Actions run exposed a malformed `tools/source_pack.zip.b64`: Python's strict Base64 decoder rejects its payload length before the embedded GDScript can be inspected. The workflow now runs the independent Python regression suite even when this preflight check fails, instead of skipping it. Do not assume a clean Git checkout can restore its embedded source until the pack is replaced with a verified ZIP/Base64 export.
