@@ -31,7 +31,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate project and movement source
+      - name: Validate project and embedded movement source
         run: python tools/validate_project.py
-      - name: Run launcher regression tests
+      - name: Run Python regression tests (even if preflight fails)
+        if: always()
         run: python -m unittest discover -s tools -p "test_*.py" -v
