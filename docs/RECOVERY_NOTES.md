@@ -43,3 +43,11 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 - The workflow has not yet reported a run for the README commit at the time of this note. No passing CI result is claimed. This change creates repeatable hosted checks; it does not prove in-engine movement.
 - The original Unity player archive is not present in the repository tree or current run workspace. The embedded source pack contains the extractor and replacement asset generator, but no actual Unity build archive was supplied here. No authentic Unity models, textures, or audio were extracted in this run.
 - Godot headless validation was not run in this environment; no Godot executable was available to invoke.
+
+
+## 2026-12-29 CI diagnostic improvement
+
+- Inspected the latest GitHub Actions run (run 52334316802, commit 7ed208c). The project validator passed 18 configuration checks, then failed when strict Base64 decoding found the embedded `tools/source_pack.zip.b64` malformed (20,889 non-padding characters; invalid Base64 length). This means the embedded GDScript could not be inspected by CI, and a clean checkout cannot reliably restore the source pack until it is replaced with a verified archive.
+- Updated `.github/workflows/project-preflight.yml` so the independent Python regression test step runs with `if: always()`. A project/source-pack validation failure no longer causes the launcher regression tests to be skipped; the overall job still correctly fails if either step fails.
+- Updated README setup notes with the exact recovery warning. No original Unity archive was present in the repository tree; no original assets were extracted. Godot headless and interactive movement tests remain unverified.
+- This is a CI diagnostics/reliability improvement, not a gameplay movement fix.
