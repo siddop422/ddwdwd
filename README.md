@@ -53,6 +53,11 @@ Run the launcher regression checks with:
 
 These are static launcher checks; they do not replace a real PowerShell execution or a Unity asset extraction run.
 
-## Current checkout recovery warning (2026-12-29)
+## Current checkout recovery warning (2026-12-30)
 
-The latest GitHub Actions run exposed a malformed `tools/source_pack.zip.b64`: Python's strict Base64 decoder rejects its payload length before the embedded GDScript can be inspected. The workflow now runs the independent Python regression suite even when this preflight check fails, instead of skipping it. Do not assume a clean Git checkout can restore its embedded source until the pack is replaced with a verified ZIP/Base64 export.
+The embedded source pack is still damaged. The current Base64 file contains 20,891 non-whitespace characters, which is not a valid padded Base64 length. Adding the single missing padding character permits byte decoding but does not restore a complete ZIP central directory. The source validator now reports this explicitly and has regression tests for valid archives, truncated Base64, invalid characters and non-ZIP payloads.
+
+Run the source-pack unit tests with:
+`python -m unittest discover -s tools -p "test_*.py" -v`
+
+Do not assume a clean Git checkout can restore the playable GDScript until a verified replacement archive is committed. First-person movement cannot be re-tested from the missing script.

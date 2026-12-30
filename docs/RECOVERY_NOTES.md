@@ -51,3 +51,14 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 - Updated `.github/workflows/project-preflight.yml` so the independent Python regression test step runs with `if: always()`. A project/source-pack validation failure no longer causes the launcher regression tests to be skipped; the overall job still correctly fails if either step fails.
 - Updated README setup notes with the exact recovery warning. No original Unity archive was present in the repository tree; no original assets were extracted. Godot headless and interactive movement tests remain unverified.
 - This is a CI diagnostics/reliability improvement, not a gameplay movement fix.
+
+
+## 2026-12-30 source-pack integrity diagnostics
+
+- Re-fetched the current `main` tree and inspected `tools/source_pack.zip.b64`. Its non-whitespace length is 20,891 characters (length modulo four is 3), so strict Base64 decoding fails.
+- For diagnosis only, adding the missing Base64 padding decodes 15,666 bytes, but the resulting bytes do not contain a ZIP end-of-central-directory record. The archive is therefore truncated/corrupt; this is not a padding-only repair.
+- Added `tools/source_pack_check.py`, a reusable strict decoder that validates Base64 length, ZIP readability and member CRCs before source restoration.
+- Updated `tools/validate_project.py` to use the helper and report a specific source-pack integrity failure instead of a generic decode error.
+- Added four regression tests covering a valid ZIP, truncated Base64, invalid Base64 characters and non-ZIP bytes.
+- Tests run in this change: `python -m unittest discover -s tools -p "test_*.py" -v`. The expected test suite verifies the helper's acceptance/rejection behavior; the existing broken repository payload remains intentionally reported as invalid by project preflight.
+- No `scripts/main.gd` could be recovered from the current pack. No movement fix or Godot headless test is claimed. No original Unity archive is present in the repository tree, so no authentic Unity models, textures or sounds were extracted.

@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Offline preflight for a clean The Other Side Git checkout.
-
-The playable GDScript is stored in tools/source_pack.zip.b64 and restored by
-scripts/restore_source.ps1. This check validates that source before launch.
-"""
+"""Offline preflight for a clean The Other Side Git checkout."""
 from __future__ import annotations
 
-import base64
 import io
 import pathlib
 import re
+import sys
 import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from source_pack_check import decode_source_pack
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 errors: list[str] = []
@@ -49,8 +48,7 @@ if project_file.is_file():
 
 if pack_file.is_file():
     try:
-        encoded = re.sub(r"\s+", "", pack_file.read_text(encoding="ascii"))
-        archive_bytes = base64.b64decode(encoded, validate=True)
+        archive_bytes = decode_source_pack(pack_file.read_text(encoding="ascii"))
         with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
             names = set(archive.namelist())
             main_name = next((n for n in names if n.endswith("scripts/main.gd")), None)
@@ -69,8 +67,8 @@ if pack_file.is_file():
                     ('game_state = "playing"', "gameplay state transition"),
                 ):
                     require(token in source, f"source includes {label}")
-    except (OSError, ValueError, zipfile.BadZipFile, UnicodeError) as exc:
-        errors.append(f"source pack could not be inspected: {exc}")
+    except (OSError, ValueError, UnicodeError, zipfile.BadZipFile) as exc:
+        errors.append(f"source pack integrity check failed: {exc}")
 
 for message in checks:
     print(f"PASS: {message}")
