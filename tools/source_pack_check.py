@@ -4,6 +4,8 @@ from __future__ import annotations
 import base64
 import binascii
 import io
+import pathlib
+import sys
 import zipfile
 
 
@@ -36,3 +38,23 @@ def decode_source_pack(encoded_text: str) -> bytes:
     except (zipfile.BadZipFile, EOFError) as exc:
         raise ValueError(f"source pack is not a complete, readable ZIP archive: {exc}") from exc
     return archive_bytes
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Validate a source-pack file from the command line."""
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) != 1:
+        print("Usage: python source_pack_check.py <source_pack.zip.b64>", file=sys.stderr)
+        return 2
+    path = pathlib.Path(args[0])
+    try:
+        decoded = decode_source_pack(path.read_text(encoding="ascii"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f"Source pack validation failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"Source pack valid: {len(decoded)} bytes ({path})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

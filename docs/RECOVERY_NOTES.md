@@ -62,3 +62,12 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 - Added four regression tests covering a valid ZIP, truncated Base64, invalid Base64 characters and non-ZIP bytes.
 - Tests run in this change: `python -m unittest discover -s tools -p "test_*.py" -v`. The expected test suite verifies the helper's acceptance/rejection behavior; the existing broken repository payload remains intentionally reported as invalid by project preflight.
 - No `scripts/main.gd` could be recovered from the current pack. No movement fix or Godot headless test is claimed. No original Unity archive is present in the repository tree, so no authentic Unity models, textures or sounds were extracted.
+
+
+## 2026-12-31 safe source restore preflight
+
+- Updated `scripts/restore_source.ps1` to invoke the strict Python source-pack validator before writing the decoded ZIP or extracting files.
+- The restore script now checks that the validator exists, checks that Python is available, and stops with a clear error if validation fails. This prevents a malformed embedded archive from being written or partially extracted during recovery.
+- Added a command-line entry point to `tools/source_pack_check.py` so the same strict Base64, ZIP directory and member-CRC checks can be used by the PowerShell restore script.
+- Added four static regression tests verifying validator invocation, exit-code handling, validation-before-write/extract ordering and the failure message.
+- The current embedded archive remains corrupt; this improvement intentionally stops restoration cleanly and does not repair or replace the missing GDScript. Python tests can verify the ordering and helper behavior, but PowerShell execution, Godot headless validation, in-game movement and Unity asset extraction were not performed in this run.

@@ -7,6 +7,7 @@ A clean-room Godot implementation based on recoverable metadata from the supplie
 1. Open PowerShell in the repository folder.
 2. Restore the raw GDScript and utility sources from the source pack:
    `powershell -ExecutionPolicy Bypass -File .\\scripts\\restore_source.ps1`
+   The restore script validates the Base64 and complete ZIP before writing or extracting anything; a corrupt archive stops safely.
 3. Run the offline source and movement preflight:
    `python tools\\validate_project.py`
 4. Generate the procedural replacement textures and WAV effects:
