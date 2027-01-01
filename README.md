@@ -1,64 +1,48 @@
-# The Other Side — Godot 4 reconstruction
+# The Other Side — Godot 4 recovery build
 
-A clean-room Godot implementation based on recoverable metadata from the supplied Unity player. This is not the original developer's C# source or original Unity art/audio.
+This repository now contains a **minimal first-person recovery scene**. The previous main scene referenced res://scripts/main.gd, but that script was missing from the Git checkout. The restored controller makes the project start again and provides basic movement, mouse look, jumping, sprinting and a simple procedural shelter room.
 
-## First-time setup from this Git checkout
+This is a recovery baseline, not a claim that the complete earlier drill/diagnostics storyline or original Unity content has been restored.
 
-1. Open PowerShell in the repository folder.
-2. Restore the raw GDScript and utility sources from the source pack:
-   `powershell -ExecutionPolicy Bypass -File .\\scripts\\restore_source.ps1`
-   The restore script validates the Base64 and complete ZIP before writing or extracting anything; a corrupt archive stops safely.
-3. Run the offline source and movement preflight:
-   `python tools\\validate_project.py`
-4. Generate the procedural replacement textures and WAV effects:
-   `python tools\\generate_replacement_assets.py`
-5. Import `project.godot` in Godot 4.3+ and press F5.
+## Run
 
-The downloadable project ZIP supplied in ChatGPT already includes the raw `main.gd`, texture maps and OGG sounds; these restore/generate steps are for a fresh Git checkout.
+1. Install Godot 4.3 or newer.
+2. Open project.godot in Godot.
+3. Run the project with F5.
+
+The main scene directly references the checked-in scripts/main.gd; no source-pack restore is needed to start this recovery scene.
 
 ## Controls
 
-- WASD or Arrow Keys move; mouse look
-- E interact / pick up / use
-- Q drop held item
-- Shift run; Space jump
-- Esc release or recapture mouse
-- Click **ENTER WORKSHOP** or press Enter once from the title screen
+- **WASD or Arrow Keys:** move
+- **Mouse:** look around
+- **Shift:** sprint
+- **Space:** jump
+- **Esc:** release or recapture the mouse
+- **Click:** recapture the mouse after releasing it
 
-## Included improvements
+## Validation
 
-- Arrow-key movement bindings added as an alternate control path alongside WASD
-- Direct title-to-gameplay start (no second briefing screen blocking movement)
-- Redundant WASD paths via runtime InputMap actions and physical/logical key polling
-- Player capsule/floor snap adjustments
-- More industrial interior dressing: ceiling ribs, coolant pipe, cable conduit, ventilation, parts cabinet, tool board, floor drain, extinguisher, pressure valve, work lights, gauges, warning surfaces and signage
-- Replacement PBR textures and replacement sound effects
-- UnityPy extractor for source Unity Texture2D/Sprite, AudioClip and Mesh data
-- Offline project/path validator and standard-library asset generator
-- GitHub Actions preflight on pushes to `main`, pull requests and manual runs; the Python regression tests run even when project preflight fails, so independent failures remain visible
+Run the Python regression suite:
 
-## Recovering actual source-game assets
+```bash
+python -m unittest discover -s tools -p "test_*.py" -v
+```
 
-Install the extractor dependency and run:
-`python -m pip install -r tools/requirements-extractor.txt`
-`python tools/extract_unity_assets.py "The Other Side.zip"`
+It includes static checks that the main scene points to the restored controller and that movement, mouse look, jump and sprint paths are present. These checks do **not** replace Godot's parser or an interactive play test.
 
-Only files actually exported by that tool should be described as original. Until UnityPy extraction has been run and assets matched to scene objects, the included textures and sounds remain replacement assets.
+When Godot 4 is installed, run a headless import/parse check:
 
-## Unity extraction launcher reliability
+```bash
+godot --headless --editor --path . --quit
+```
 
-The PowerShell wrapper declares its `param()` block before executable statements (required by PowerShell), resolves the supplied Unity source before attempting package installation, checks that the extractor and requirements files exist, and propagates pip/Python exit codes.
+## Known recovery limits
 
-Run the launcher regression checks with:
-`python -m unittest tools/test_extractor_launcher.py`
+- tools/source_pack.zip.b64 is still corrupt; the strict validator correctly rejects it. Do not run the source restoration script expecting the full previous gameplay to return.
+- The complete earlier main.gd gameplay implementation has not been restored. The checked-in script is a smaller recovery controller and simple room.
+- The Unity player archive is not in this repository. The Unity extraction Python implementation is also not currently present in the Git tree, so the PowerShell launcher cannot complete extraction.
+- No original Unity models, textures or sound effects have been extracted or integrated. The current recovery room uses procedural geometry and flat materials.
+- Godot headless validation and interactive movement have not yet been run in this environment.
 
-These are static launcher checks; they do not replace a real PowerShell execution or a Unity asset extraction run.
-
-## Current checkout recovery warning (2026-12-30)
-
-The embedded source pack is still damaged. The current Base64 file contains 20,891 non-whitespace characters, which is not a valid padded Base64 length. Adding the single missing padding character permits byte decoding but does not restore a complete ZIP central directory. The source validator now reports this explicitly and has regression tests for valid archives, truncated Base64, invalid characters and non-ZIP payloads.
-
-Run the source-pack unit tests with:
-`python -m unittest discover -s tools -p "test_*.py" -v`
-
-Do not assume a clean Git checkout can restore the playable GDScript until a verified replacement archive is committed. First-person movement cannot be re-tested from the missing script.
+Only call assets original when they have actually been exported from the Unity files and matched to the intended scene objects.
