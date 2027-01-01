@@ -71,3 +71,14 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 - Added a command-line entry point to `tools/source_pack_check.py` so the same strict Base64, ZIP directory and member-CRC checks can be used by the PowerShell restore script.
 - Added four static regression tests verifying validator invocation, exit-code handling, validation-before-write/extract ordering and the failure message.
 - The current embedded archive remains corrupt; this improvement intentionally stops restoration cleanly and does not repair or replace the missing GDScript. Python tests can verify the ordering and helper behavior, but PowerShell execution, Godot headless validation, in-game movement and Unity asset extraction were not performed in this run.
+
+
+## 2027-01-01 missing main scene script recovery
+
+- Re-inspected the live main tree. scenes/main.tscn referenced res://scripts/main.gd, but that target file did not exist in the repository. This meant the project scene could not load its declared script even before any movement code could execute.
+- Added scripts/main.gd as a minimal first-person recovery controller. It creates a CharacterBody3D player with a capsule collider and camera, a simple collidable shelter room, runtime WASD InputMap bindings, direct WASD/arrow-key polling, sprint, jump, mouse look with pitch clamping, and Escape/click mouse capture.
+- Added tools/test_first_person_controller.py with static regression checks for the scene-to-script path, player body/collision/move_and_slide, WASD and arrow-key support, mouse look, jump and sprint.
+- The Python test file was added to the repository; its checks are static source checks and do not prove GDScript parsing or live physics behavior.
+- The local run environment did not have Godot available. An attempt to install a GDScript parser package failed because package-index network resolution was unavailable. Therefore no Godot headless parse or interactive movement test is claimed.
+- This is a minimal recovery controller, not the missing full drill/diagnostics storyline. The embedded source pack remains corrupt and is not used by the new scene.
+- No Unity player archive or UnityPy extractor implementation is present in the current Git tree. No original Unity models, textures, or sounds were extracted. The new room uses procedural geometry and flat materials only.
