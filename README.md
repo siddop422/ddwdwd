@@ -29,7 +29,7 @@ Run the Python regression suite:
 python -m unittest discover -s tools -p "test_*.py" -v
 ```
 
-It includes static checks that the main scene points to the restored controller and that movement, mouse look, jump and sprint paths are present. These checks do **not** replace Godot's parser or an interactive play test.
+It includes static checks that the main scene points to the restored controller and that movement, mouse look, jump and sprint paths are present. Project preflight now treats the broken embedded source pack as a warning when the checked-in main script is available. These checks do **not** replace Godot's parser or an interactive play test.
 
 When Godot 4 is installed, run a headless import/parse check:
 
