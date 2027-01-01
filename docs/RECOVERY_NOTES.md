@@ -82,3 +82,10 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 - The local run environment did not have Godot available. An attempt to install a GDScript parser package failed because package-index network resolution was unavailable. Therefore no Godot headless parse or interactive movement test is claimed.
 - This is a minimal recovery controller, not the missing full drill/diagnostics storyline. The embedded source pack remains corrupt and is not used by the new scene.
 - No Unity player archive or UnityPy extractor implementation is present in the current Git tree. No original Unity models, textures, or sounds were extracted. The new room uses procedural geometry and flat materials only.
+
+
+## 2027-01-01 preflight now prefers the checked-in scene script
+
+- Updated tools/validate_project.py after confirming the recovered scripts/main.gd is directly present and referenced by scenes/main.tscn. The validator now checks the actual checked-in controller (CharacterBody3D, movement, mouse-look, jump, sprint and arrow-key paths) instead of requiring the corrupt embedded ZIP to contain the source.
+- The embedded ZIP integrity problem remains visible as a WARN, but it no longer blocks a project checkout that has a valid main scene script. Missing main script or broken scene/config paths remain hard failures.
+- The GitHub Actions run triggered by the earlier controller-test commit completed with the project preflight failing and the Python regression-test step succeeding. That run predates this validator adjustment; a passing run for the updated validator has not yet been observed.
