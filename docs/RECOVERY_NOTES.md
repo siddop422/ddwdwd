@@ -95,3 +95,11 @@ The offline project/path and asset sanity checker passed in the packaging enviro
 
 - GitHub Actions run #13 for commit 51053b588861610d2f51523b9c78b9308906145c completed successfully on 2027-01-01. Both the project preflight step and the Python regression-test step passed.
 - This is CI/static validation only. The runner did not execute a Godot editor/runtime binary, so GDScript parser validation and interactive movement/physics remain unverified.
+
+
+## 2027-01-02 jump input regression fix
+
+- Removed the continuously-held physical Space-key check from the grounded jump branch. Jump now relies on the existing `jump` InputMap action's `is_action_just_pressed` edge, so a held Space key does not automatically trigger another jump on landing.
+- Added a regression test and preflight assertion that require edge-triggered jump input and reject the old held-key condition.
+- Static source-level checks are the intended automated coverage. This run does not claim Godot engine parsing or interactive movement verification; those require a Godot 4 executable and an actual play test.
+- The Unity player archive and `tools/extract_unity_assets.py` remain absent from the current Git tree; no original Unity models, textures, or audio were extracted or integrated.
