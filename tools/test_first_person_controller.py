@@ -39,6 +39,10 @@ class FirstPersonControllerTests(unittest.TestCase):
         self.assertIn('Input.is_action_just_pressed("jump")', self.source)
         self.assertIn("KEY_SHIFT", self.source)
 
+    def test_jump_requires_a_fresh_press_not_a_held_key(self):
+        self.assertIn('elif Input.is_action_just_pressed("jump"):', self.source)
+        self.assertNotIn("Input.is_physical_key_pressed(KEY_SPACE)", self.source)
+
     def test_project_still_uses_existing_main_scene(self):
         self.assertIn('run/main_scene="res://scenes/main.tscn"', self.project)
 
