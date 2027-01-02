@@ -53,6 +53,8 @@ if scene_file.is_file():
 
 if script_file.is_file():
     source = script_file.read_text(encoding="utf-8")
+    require("Input.is_physical_key_pressed(KEY_SPACE)" not in source,
+            "jump does not repeat continuously while Space is held")
     for token, label in (
         ("func _physics_process", "physics movement loop"),
         ("player = CharacterBody3D.new()", "CharacterBody3D player"),
@@ -69,6 +71,7 @@ if script_file.is_file():
         ("KEY_RIGHT", "right-arrow movement fallback"),
         ('Input.is_action_just_pressed("jump")', "jump input"),
         ("KEY_SHIFT", "sprint input"),
+        ('elif Input.is_action_just_pressed("jump"):', "edge-triggered jump input"),
     ):
         require(token in source, f"main script includes {label}")
 
