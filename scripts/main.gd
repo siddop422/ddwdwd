@@ -165,6 +165,6 @@ func _physics_process(delta: float) -> void:
 		player.velocity.z = move_toward(player.velocity.z, 0.0, WALK_SPEED * 7.0 * delta)
 	if not player.is_on_floor():
 		player.velocity.y -= GRAVITY * delta
-	elif Input.is_action_just_pressed("jump") or Input.is_physical_key_pressed(KEY_SPACE):
+	elif Input.is_action_just_pressed("jump"):
 		player.velocity.y = JUMP_SPEED
 	player.move_and_slide()
