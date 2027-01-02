@@ -21,6 +21,10 @@ The main scene directly references the checked-in scripts/main.gd; no source-pac
 - **Esc:** release or recapture the mouse
 - **Click:** recapture the mouse after releasing it
 
+## Movement note
+
+Jumping is edge-triggered: Space must be pressed again for each jump. Holding Space no longer causes repeated automatic hops when the player lands.
+
 ## Validation
 
 Run the Python regression suite:
